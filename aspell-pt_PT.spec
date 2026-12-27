@@ -1,14 +1,13 @@
 Summary:	Portuguese dictionaries for aspell
 Summary(pl.UTF-8):	Portugalskie słowniki dla aspella
 Name:		aspell-pt_PT
-Version:	20190329
-%define	subv	1-0
-Release:	4
+Version:	20251001
+Release:	1
 License:	GPL
 Group:		Applications/Text
-Source0:	https://ftp.gnu.org/gnu/aspell/dict/pt_PT/aspell6-pt_PT-%{version}-%{subv}.tar.bz2
-# Source0-md5:	195acd01a505876f46f3a13d2c11ea1f
-URL:		http://aspell.net/
+Source0:	https://natura.di.uminho.pt/download/sources/Dictionaries/aspell6/aspell6.pt-%{version}.tar.bz2
+# Source0-md5:	be5c53445372736464ebeb8ec44d40b1
+URL:		https://natura.di.uminho.pt/
 # first release with dictionary hashes independent of size_t
 BuildRequires:	aspell >= 3:0.60.8.3-2
 BuildRequires:	which
@@ -23,7 +22,7 @@ Portuguese dictionaries (i.e. word lists) for aspell.
 Portugalskie słowniki (listy słów) dla aspella.
 
 %prep
-%setup -q -n aspell6-pt_PT-%{version}-%{subv}
+%setup -q -n aspell6-pt_PT-%{version}-0
 
 %build
 # note: configure is not autoconf-generated
@@ -42,11 +41,9 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc Copyright README
+%doc Copyright README doc/LEIAME.txt
 %{_prefix}/lib/aspell/pt_PT.multi
 %{_prefix}/lib/aspell/pt_PT.rws
-%{_prefix}/lib/aspell/portugues.alias
-%{_prefix}/lib/aspell/portuguese.alias
 %{_datadir}/aspell/pt_PT.dat
 %{_datadir}/aspell/pt_PT_affix.dat
 %{_datadir}/aspell/pt_PT_repl.dat
