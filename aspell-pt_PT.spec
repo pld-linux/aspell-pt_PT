@@ -3,14 +3,16 @@ Summary(pl.UTF-8):	Portugalskie słowniki dla aspella
 Name:		aspell-pt_PT
 Version:	20190329
 %define	subv	1-0
-Release:	3
+Release:	4
 License:	GPL
 Group:		Applications/Text
 Source0:	https://ftp.gnu.org/gnu/aspell/dict/pt_PT/aspell6-pt_PT-%{version}-%{subv}.tar.bz2
 # Source0-md5:	195acd01a505876f46f3a13d2c11ea1f
 URL:		http://aspell.net/
-BuildRequires:	aspell >= 3:0.60.0
-Requires:	aspell >= 3:0.60.0
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
